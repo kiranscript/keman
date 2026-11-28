@@ -20,7 +20,7 @@ KEMAN_DEMO_KEEP=1 ./scripts/demo.sh
 
 `KEMAN_DEMO_KEEP=1` keeps the server, mock upstream and alert sink running. The requests below need them.
 
-**Terminal 2.** Open the terminal UI.
+**Terminal 2.** Wait until terminal 1 prints `Server, mock upstream and alert sink are running`, then open the terminal UI. Opening it earlier can take the port that terminal 1 needs.
 
 ```sh
 KEMAN_ADMIN_TOKEN="$(cat .demo/admin.token)" .demo/keman --config .demo/keman.yaml
@@ -40,7 +40,7 @@ KEMAN_ADMIN_TOKEN="$(cat .demo/admin.token)" .demo/keman --config .demo/keman.ya
 | 2 | Press `2` to view detections | The rules below are listed. |
 | 3 | Open `support-bot` | Detections include `new_country`, `new_asn` and `spend_spike`. |
 | 4 | Run the terminal 3 command | `200`. The key has no address lock, so the outside request is accepted. |
-| 5 | Select `support-bot`, press `r`, and choose to stop the old key now | A replacement key is shown once. The old key is revoked. |
+| 5 | Select `support-bot`, press `r`, use ←/→ to pick `none, revoke it now`, and press Enter | A replacement key is shown once. The old key is revoked. |
 | 6 | Run the terminal 3 command again | `401`. The file still holds the old key. |
 
 ### Expected detections after seeding
